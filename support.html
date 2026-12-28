@@ -82,6 +82,10 @@ article{padding:22px 18px}}
 .counts .on::before{background:#23a55a}
 .join{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:22px;background:var(--blurple);color:#fff;font-weight:700}
 .join:hover{text-decoration:none;background:#4752c4}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px 12px;background:var(--deep)}
+.menu a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;color:var(--text);font-size:14px;font-weight:700}
+.menu a:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.menu a[aria-current]{background:var(--teal);color:#0a0a0a}
 </style>
 </head>
 <body>
@@ -91,6 +95,7 @@ article{padding:22px 18px}}
 <a class="logo" href="index.html" aria-label="DISBOARD documentation"></a>
 <a class="login" href="https://disboard.org/login" aria-label="Log in with Discord"><img src="https://disboard.org/images/discord-logo-white.png" alt=""></a>
 </header>
+<nav class="menu" aria-label="Site"><a href="https://disboard.org/">Home</a><a href="index.html">Documentation</a><a href="support.html" aria-current="page">Support servers</a></nav>
 <div class="hero" id="top">
 <h1>Official support servers</h1>
 </div>

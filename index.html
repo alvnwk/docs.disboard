@@ -66,6 +66,10 @@ aside{position:static;max-height:none}
 .support ul,.group ul{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.support a,.group a{margin:0}
 article{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px 12px;background:var(--deep)}
+.menu a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;color:var(--text);font-size:14px;font-weight:700}
+.menu a:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.menu a[aria-current]{background:var(--teal);color:#0a0a0a}
 </style>
 </head>
 <body>
@@ -75,6 +79,7 @@ article{padding:22px 18px}}
 <a class="logo" href="#top" aria-label="DISBOARD documentation"></a>
 <a class="login" href="https://disboard.org/login" aria-label="Log in with Discord"><img src="https://disboard.org/images/discord-logo-white.png" alt=""></a>
 </header>
+<nav class="menu" aria-label="Site"><a href="https://disboard.org/">Home</a><a href="index.html" aria-current="page">Documentation</a><a href="support.html">Support servers</a></nav>
 <div class="hero" id="top">
 <h1>Documentation</h1>
 <input class="search" id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off">
