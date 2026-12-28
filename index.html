@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation | DISBOARD</title>
+<meta name="description" content="Listing messages, moderation, /bump and errors on DISBOARD.">
+<link rel="icon" href="https://disboard.org/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Ginto Ultra";src:url("https://disboard.org/fonts/ABCGintoNord-Ultra.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Ginto Bold";src:url("https://disboard.org/fonts/ABCGintoNord-Bold.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#2f354c;--dark:#2b2e3b;--deep:#20232c;--purple:#4a008f;--teal:#0ebebb;--blurple:#5865f2;--text:#e6e6e6;--muted:#b9bdcd;
+--display:"Ginto Ultra",Roboto,system-ui,sans-serif;--head:"Ginto Bold",Roboto,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:74px;color-scheme:dark}
+body{margin:0;color:var(--text);font:16px/1.65 Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:20;background:var(--deep);padding:8px 12px;border-radius:8px}
+header{position:sticky;top:0;z-index:10;height:58px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;background:var(--dark)}
+.face{width:44px;height:42px;background:url("https://disboard.org/images/bot-face.png") center/contain no-repeat}
+.logo{width:165px;height:24px;background:url("https://disboard.org/images/logo-arch.svg") center/contain no-repeat}
+.login{justify-self:end;align-self:start;background:var(--blurple);border-radius:0 0 12px 12px;width:88px;height:52px;display:grid;place-items:center}
+.login img{width:32px}
+.hero{background:#6478d4 url("https://disboard.org/images/hero-1600.jpg") center/cover;padding:64px 20px 72px;text-align:center}
+h1{font:800 clamp(28px,5vw,46px)/1.15 var(--display);text-transform:uppercase;margin:0 0 26px;color:#fff;text-shadow:0 2px 0 rgba(43,46,59,.55)}
+.search{display:block;width:min(590px,100%);margin:0 auto;border:0;border-radius:32px;height:56px;padding:0 28px;background:rgba(255,255,255,.92);color:var(--dark);font:800 19px Roboto,system-ui,sans-serif;box-shadow:0 2px 0 rgba(43,46,59,.6)}
+.search::placeholder{color:#3b4056}
+.band{background:var(--purple);text-align:center;padding:22px 20px}.band p{margin:0}
+.layout{max-width:1120px;margin:0 auto;padding:36px 20px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto}
+.support p,.group p{margin:0 0 6px;font:600 12px var(--head);text-transform:uppercase;color:var(--muted)}
+.support ul,.group ul{list-style:none;margin:0 0 22px;padding:0}
+.support a,.group a{display:block;padding:6px 12px;border-radius:6px;color:var(--text);background:rgba(10,10,10,.15);margin-bottom:4px;font-weight:700;font-size:14px}
+.support a:hover,.group a:hover{background:rgba(10,10,10,.35);text-decoration:none}
+.group a[aria-current]{background:var(--teal);color:#0a0a0a}
+article{background:var(--dark);border-radius:16px;padding:30px 34px;margin-bottom:24px;overflow-wrap:anywhere}
+.crumb{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--teal)}
+h2{font:600 clamp(20px,3vw,26px)/1.3 var(--head);margin:0 0 16px}h2 a{color:#fff}
+h3{font:600 16px var(--head);margin:24px 0 8px;color:#fff}
+h4{margin:18px 0 4px;font-size:16px;color:#fff}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
+.note{color:var(--muted);font-size:14px}
+.todo{background:var(--deep);border-radius:12px;padding:18px 22px;margin-top:20px}
+.todo>h3{margin-top:0;display:flex;align-items:center;gap:10px}
+.todo>h3::before{content:"";flex:none;width:30px;height:28px;background:url("https://disboard.org/images/bot-face.png") center/contain no-repeat}
+.todo>:last-child{margin-bottom:0}
+code,.mention,.channel{border-radius:4px;padding:1px 6px;font-size:.92em}
+code{background:rgba(10,10,10,.4);font-family:ui-monospace,Menlo,Consolas,monospace}
+.mention,.channel{background:rgba(88,101,242,.3);color:#dbe0ff;font-weight:700;white-space:nowrap}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.limits div{background:var(--purple);border-radius:12px;padding:18px 20px}
+.limits b{display:block;font:800 30px var(--display)}
+.timeline{list-style:none;padding:0}
+.timeline li{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.timeline time{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+.empty{background:var(--dark);border-radius:16px;padding:30px}
+[hidden]{display:none!important}
+footer{background:var(--dark);text-align:center;padding:40px 20px;font-size:13px}
+footer a{color:#fff;margin:0 10px;display:inline-block}
+@media(max-width:800px){
+header{padding:0 12px}.logo{width:130px}.login{width:56px}
+.layout{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px}
+aside{position:static;max-height:none}
+.support ul,.group ul{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.support a,.group a{margin:0}
+article{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+<a class="face" href="https://disboard.org/" aria-label="DISBOARD home"></a>
+<a class="logo" href="#top" aria-label="DISBOARD documentation"></a>
+<a class="login" href="https://disboard.org/login" aria-label="Log in with Discord"><img src="https://disboard.org/images/discord-logo-white.png" alt=""></a>
+</header>
+<div class="hero" id="top">
+<h1>Documentation</h1>
+<input class="search" id="q" type="search" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off">
+</div>
+<div class="band"><p><strong>Got a message about your server?</strong> Find it below to see what it means and what you can do.</p></div>
+<div class="layout">
+<aside><nav aria-label="Topics"><div class="group"><p>Your listing</p><ul><li><a href="#not-accepted">Not accepted</a></li><li><a href="#under-review">Under review</a></li><li><a href="#invite">Invite problems</a></li></ul></div><div class="group"><p>Moderation</p><ul><li><a href="#management">Servers and reviews</a></li><li><a href="#removed">Removed server</a></li></ul></div><div class="group"><p>Bumping and visibility</p><ul><li><a href="#bump">/bump cooldowns</a></li><li><a href="#not-visible">Server not showing</a></li></ul></div><div class="group"><p>Errors</p><ul><li><a href="#error-404">Error 404</a></li></ul></div><div class="support"><p>Help</p><ul><li><a href="support.html">Support servers</a></li></ul></div></nav></aside>
+<main id="content">
+<article id="not-accepted" aria-labelledby="h-not-accepted"><p class="crumb">Your listing</p><h2 id="h-not-accepted"><a href="#not-accepted">Your server listing wasn't accepted</a></h2><p>You will see this message if your server was not approved following our verification process. It is <strong>neither a punishment nor permanent</strong>.</p><div class="todo"><h3>What you can or should do</h3><p>This message appears when the review process determines that something in your description violates <a href="https://disboard.org/site/guidelines">our guidelines</a>. You need to identify the problematic element and modify it. This could be tags, words, or any item included in your server listing.</p><p>There is no need to mention or contact us: we can’t do anything, whether it’s accepting, deleting, or editing your description. It’s up to you to take action.</p></div></article><article id="under-review" aria-labelledby="h-under-review"><p class="crumb">Your listing</p><h2 id="h-under-review"><a href="#under-review">This server is currently under review</a></h2><p>We are verifying that your page complies with <a href="https://disboard.org/site/guidelines">our guidelines</a>. The verification time is uncertain, but it is usually quick.</p><p>If your server has been rejected, please read <a href="#not-accepted">“Your server listing wasn’t accepted”</a>.</p></article><article id="invite" aria-labelledby="h-invite"><p class="crumb">Your listing</p><h2 id="h-invite"><a href="#invite">“Add CREATE_INSTANT_INVITE…” or “Invite is not set”</a></h2><p>These messages appear when your invitation hasn’t been set up or isn’t working.</p><div class="todo"><h3>What you can or should do</h3><ol><li>Make sure that <span class="mention">@DISBOARD</span> has permission to create invitations.</li><li>Enter the <code>/invite</code> command.</li><li>Select a channel that is open to everyone.</li></ol></div></article><article id="management" aria-labelledby="h-management"><p class="crumb">Moderation</p><h2 id="h-management"><a href="#management">Servers and reviews management</a></h2><h3>Main categories for server bans</h3><p class="note">This list is non-exhaustive.</p>
+<ul>
+<li>(Suspected) violation of third-party ToS, including distribution of cheats/hacks, accounts, etc.</li>
+<li>Creating redirect servers. Both the redirecting and redirected servers will be banned. (Advertising servers are not considered redirects.)</li>
+<li>Auto-bumping. Servers will be automatically banned if the bot detects anomalies. Server owners are responsible for ensuring that members do not use auto-bump.</li>
+<li>Failure to apply NSFW tags, or illegal combinations of tags.</li>
+<li>Rewarding bumps/reviews, in any way.</li>
+<li>Failure to comply with staff warnings.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Any user who owns a certain number of banned servers will be permanently banned from the website.</li>
+<li>Mod team members are not required to disclose the reasons for a ban.</li>
+<li>For bans, we only assess the content (title, icon, description, tags, reviews) of servers listed on the website (with exceptions). Due to past conflicts, we cannot investigate inside a Discord server that (potentially) violates the application’s ToS (except in specific cases, such as auto-bumping). In such cases, you are advised to report the issue to Discord at <a href="https://dis.gd/request">dis.gd/request</a>, or, where appropriate, to your local authorities.</li>
+</ul><h3>Review deletions</h3><p>Deletions of reviews will be made at our sole discretion if a review:</p>
+<ul><li>is unnaturally rewarded or encouraged;</li><li>is spam or makes no sense;</li>
+<li>is made through an alternate account, or by evading server bans, only if such a situation is mentioned or reasonably inferred in the review;</li>
+<li>alleges that others have committed illegal acts or violated the guidelines of Discord (and by extension, the law), even if it is true. We are not the place for that. The best way to report abusive behavior is through the Discord application: this ensures that Discord’s Trust and Safety team has all the necessary information to investigate, and it considerably speeds up the processing of your report.</li></ul></article><article id="removed" aria-labelledby="h-removed"><p class="crumb">Moderation</p><h2 id="h-removed"><a href="#removed">This server has been removed due to breaking our guidelines</a></h2><p>You will see this message if your server has been banned from our website. Depending on the reason for the ban, you may be able to appeal.</p><div class="todo"><h3>What you can or should do</h3><p>If you know why your server was removed, there is nothing to do. If you think this was a mistake, you can follow the instructions in <span class="channel">#ban-appeal</span>.</p></div><h3>Main categories for server bans</h3><p class="note">This list is non-exhaustive.</p>
+<ul>
+<li>(Suspected) violation of third-party ToS, including distribution of cheats/hacks, accounts, etc.</li>
+<li>Creating redirect servers. Both the redirecting and redirected servers will be banned. (Advertising servers are not considered redirects.)</li>
+<li>Auto-bumping. Servers will be automatically banned if the bot detects anomalies. Server owners are responsible for ensuring that members do not use auto-bump.</li>
+<li>Failure to apply NSFW tags, or illegal combinations of tags.</li>
+<li>Rewarding bumps/reviews. All incentivized reviews will be removed upon first warning.</li>
+<li>Failure to comply with staff warnings.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>Any user who owns a certain number of banned servers will be permanently banned from the website.</li>
+<li>Mod team members are not required to disclose the reasons for a ban.</li>
+<li>For bans, we only assess the content (title, icon, description, tags, reviews) of servers listed on the website (with exceptions). Due to past conflicts, we cannot investigate inside a Discord server that (potentially) violates the application’s ToS (except in specific cases, such as auto-bumping). In such cases, you are advised to report the issue to Discord at <a href="https://dis.gd/request">dis.gd/request</a>, or, where appropriate, to your local authorities.</li>
+</ul></article><article id="bump" aria-labelledby="h-bump"><p class="crumb">Bumping and visibility</p><h2 id="h-bump"><a href="#bump">DISBOARD won’t let me /bump</a></h2><div class="limits"><div><b>2 h</b><span>between two bumps of the <strong>same</strong> server</span></div><div><b>30 min</b><span>between bumps of <strong>different</strong> servers</span></div></div>
+<h3>Example</h3><ol class="timeline">
+<li><time>2:00 PM</time><span>You bump server A. You can bump it again at 4:00 PM.</span></li>
+<li><time>3:40 PM</time><span>You bump server B. You can bump that server again at 5:40 PM.</span></li>
+<li><time>4:00 PM</time><span>Server A’s two hours are over, but you bumped another server only twenty minutes ago.</span></li>
+<li><time>4:10 PM</time><span>The thirty minutes are over: you can bump server A.</span></li></ol></article><article id="not-visible" aria-labelledby="h-not-visible"><p class="crumb">Bumping and visibility</p><h2 id="h-not-visible"><a href="#not-visible">I can’t see my server, even after bumping it</a></h2><h3>Possible reasons</h3><ol>
+<li><a href="#tags">You’re using tags that are too common</a></li>
+<li><a href="#language">You haven’t specified a language, or you’re searching in a different one</a></li>
+<li><a href="#search-tips">You’re searching incorrectly</a></li>
+<li><a href="#removed">Your server has been banned</a></li>
+<li><a href="#bump-failed">The /bump command didn’t work</a></li></ol>
+<div class="todo"><h3>What you can or should do</h3>
+<h4 id="tags">1. Choose your tags strategically</h4><p>Many users use common tags, such as <code>community</code> or <code>games</code>. The more servers use a common tag, the less likely your server is to remain at the top of search results. If a tag is popular but doesn’t have many servers associated with it, a <code>/bump</code> could keep your server at the top of the search and tag results for longer. Also consider tag combinations, as the search function uses them.</p>
+<h4 id="language">2. Set a primary language</h4><p>This is a recurring issue. Make sure you’ve specified a primary language for your server when editing your listing. Your server will then appear in search results for any queries using tags that match its primary language.</p>
+<h4 id="search-tips">3. Search by tags, not by name</h4><p>DISBOARD does not offer a search by server name (though you can use Google). Instead, we offer a search by tags. You can search for a single tag, or multiple tags separated by spaces. In the latter case, only servers with <strong>all</strong> the specified tags are displayed.</p>
+<h4>4. Check whether your server was removed</h4><p>Read <a href="#removed">“This server has been removed due to breaking our guidelines”</a>.</p>
+<h4 id="bump-failed">5. Try /bump again</h4><p>This is a very rare issue. If your <code>/bump</code> command doesn’t work, <span class="mention">@DISBOARD</span> will notify you after you send the request. Just try again. If the problem persists, check the <a href="https://disboard.org/site/bot-status">DISBOARD status</a> and the updates channel, or ask for help in <span class="channel">#quick-question</span> on one of our <a href="support.html">support servers</a>.</p></div></article><article id="error-404" aria-labelledby="h-error-404"><p class="crumb">Errors</p><h2 id="h-error-404"><a href="#error-404">Error 404: Not found</a></h2><p>This error occurs when DISBOARD cannot find the requested listing. This can happen if:</p><ol><li>The server listing has been deleted.</li><li>The server has been banned and you do not have the necessary permissions to access the listing, or you have them but you are not logged in. If the icon in the right corner is blue, click on it to <a href="https://disboard.org/login">log in</a>.</li></ol></article>
+<div class="empty" id="empty" role="status" hidden><h2>No results</h2><p>Try a shorter word, such as “bump”, “invite” or “ban”.</p></div>
+</main>
+</div>
+<footer>
+<a href="https://disboard.org/">DISBOARD</a><a href="support.html">Support servers</a><a href="https://disboard.org/site/guidelines">Guidelines</a><a href="https://disboard.org/site/bot-status">Bot status</a>
+</footer>
+<script>
+const q=document.getElementById('q'),arts=[...document.querySelectorAll('article')],links=[...document.querySelectorAll('aside a[href^="#"]')],empty=document.getElementById('empty');
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+function filter(){
+  const words=norm(q.value).split(/\s+/).filter(Boolean);
+  let n=0;
+  arts.forEach(a=>{const t=norm(a.textContent),ok=words.every(w=>t.includes(w));a.hidden=!ok;if(ok)n++;
+    links.find(l=>l.hash==='#'+a.id).parentElement.hidden=!ok;});
+  document.querySelectorAll('.group').forEach(g=>g.hidden=!g.querySelector('li:not([hidden])'));
+  empty.hidden=n>0;
+}
+q.addEventListener('input',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=arts.find(x=>!x.hidden);if(a)a.scrollIntoView();}});
+// a cross-link must reach its target even while a search hides it
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&q.value){q.value='';filter();}});
+function spy(){let cur=arts[0];for(const a of arts){if(!a.hidden&&a.getBoundingClientRect().top<120)cur=a;}
+  links.forEach(l=>l.hash==='#'+cur.id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));}
+addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
